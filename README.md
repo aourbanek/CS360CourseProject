@@ -19,7 +19,7 @@ The current plan is to group movies by their genres, compare statistics of the c
 
 1. Group movies by genre
 2. Compare audience & critic reviews for every movie in genre training data
-3. "Is critic review > audience review" (or vice versa) is boolean, could be used to generate probability to validate against test data
+3. "Is audience review > critic review" is boolean, can be used to generate probability to validate against test data
 
 ## Collaborators
 
