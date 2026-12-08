@@ -4,7 +4,7 @@ Info about/code for my course project in Bradley University's CS 360 Fundamental
 
 ## Project Overview from Course Material
 
-This semester-long project is your opportunity to apply everything you’ve learned in a way that produces something portfolio; something you’d be proud to show to an employer or grad school. You’ll choose your own dataset, apply an appropriate combination of data cleaning, exploration, modeling, and interpretation techniques, and present your results during our final-exam slot.
+> This semester-long project is your opportunity to apply everything you’ve learned in a way that produces something portfolio; something you’d be proud to show to an employer or grad school. You’ll choose your own dataset, apply an appropriate combination of data cleaning, exploration, modeling, and interpretation techniques, and present your results during our final-exam slot.
 
 ## Dataset
 
