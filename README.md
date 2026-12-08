@@ -25,3 +25,7 @@ The current plan is to group movies by their genres, compare statistics of the c
 
 - [aourbanek](https://github.com/aourbanek/) - Repository owner, Project Lead
 - [DaveBrennanBradley](https://github.com/DaveBrennanBradley) - BU Course Instructor
+
+## AI Disclosure
+
+Google's AI Overview search results were consulted over the course of the coding process to check simple things like exact method names and formatting, as I am relatively unfamiliar with Python and its libraries compared to other languages. While concepts from these results have been used in the code (for example, the names and formatting for the string manipulation methods to clean up the genre column was adapated *from* more generic code given by the Overview), no AI-generated content was ever copied and pasted directly into the any files, and in general no AI tools have touched this repository.
