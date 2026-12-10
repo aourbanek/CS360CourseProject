@@ -11,21 +11,48 @@ Info about/code for my course project in Bradley University's CS 360 Fundamental
 I have chose this dataset from [Kaggle](https://www.kaggle.com/datasets/) for use in the project:
 [🎬 Massive Rotten Tomatoes Movies & Reviews](https://www.kaggle.com/datasets/andrezaza/clapper-massive-rotten-tomatoes-movies-and-reviews?select=rotten_tomatoes_movies.csv)
 
-This is a considerably large dataset (~1.4M rows), though it becomes smaller when considering that many movies have reviews from multiple critics.
+This is a considerably large dataset (~1,400,000 rows), though it becomes much smaller after some data cleanup (only ~9,000 rows).
 
-The current plan is to group movies by their genres, compare statistics of the critic and audience reviews within that genre, and train a prediction model to answer how a new movie in a given genre might be rated by critics given its audience review, or vice versa?
+## The original conceptual plan (before any coding successes/failures)
 
-### The current theoretical process (before any coding successes or failures)
+The plan description I originally had here, verbatim (i.e. it is no longer "current" despite the literal text).
+> The current plan is to group movies by their genres, compare statistics of the critic and audience reviews within that genre, and train a prediction model to answer how a new movie in a given genre might be rated by critics given its audience review, or vice versa?
+>
+> 1. Group movies by genre
+> 2. Compare audience & critic reviews for every movie in genre training data
+> 3. "Is audience review > critic review" is boolean, can be used to generate probability to validate against test data
 
-1. Group movies by genre
-2. Compare audience & critic reviews for every movie in genre training data
-3. "Is audience review > critic review" is boolean, can be used to generate probability to validate against test data
+## The true form of the project (what actually happens with this code)
+
+The current working form of the project is largely the same in its concept, with some advancements.
+
+0. Data cleanup
+   1. Removing movies that had null genres or ratings
+   2. Reducing each movie's genres to the first one listed (if there were multiple to begin with)
+   3. One genre was renamed since it could be reasonably included with another (see code comments)
+1. Collect *two* data points about each movie (these, alone and in combination as described below, form the dataset's "X"):
+   1. The movie's \[one remaining\] genre
+   2. The movie's FCC or MPAA rating (TV-MA, PG-13, etc.)
+2. Compare each's movie's two review values (this is the dataset's "y")
+   1. The boolean result of "is the audience score greater than the critic score?"
+
+Then, the following process is followed three times with different sets of values for X: only the genres, only the ratings, and both.
+
+1. Split the working dataset into training data and test data (70/30 split)
+2. Record a baseline "prediction" of the most common y value (the same for each version of X since the list of movies is not changing)
+3. Create a Logistic Regression model pipeline and run 5-fold cross-validation on it
+4. Fit the model to the training data and then use it to make predictions on the test data
+5. Get statistics for accuracy, precision, and recall
+   1. Which set of X had the best value for each of these stats is recorded over the three runs
+6. Create a confusion matrix for the results
 
 ## Collaborators
 
-- [aourbanek](https://github.com/aourbanek/) - Repository owner, Project Lead
+- [aourbanek](https://github.com/aourbanek/) - Repository owner, code writer
 - [DaveBrennanBradley](https://github.com/DaveBrennanBradley) - BU Course Instructor
 
 ## AI Disclosure
 
-Google's AI Overview search results were consulted over the course of the coding process to check simple things like exact method names and formatting, as I am relatively unfamiliar with Python and its libraries compared to other languages. While concepts from these results have been used in the code (for example, the names and formatting for the string manipulation methods to clean up the genre column was adapated *from* more generic code given by the Overview), no AI-generated content was ever copied and pasted directly into the any files, and in general no AI tools have touched this repository.
+When making Google searches for various Python coding questions (for example, how to get the name of a DataFrame object and use it in a print()), Google's AI Overview results often had the information I was looking for. Towards the end of development, I gave some portions of the code to ChatGPT to get an additional check on if my methodology was sound.
+No novel code was ever pasted directly into the project, though some more basic snippets were taken. For example, all the code for the actual data science is original or adapted from course notes, but there's very little room for variance between a simple dictionary I could make versus one AI could make.
+No AI software/model/agent/etc. has seen or directly been connected to this repository/codebase.
