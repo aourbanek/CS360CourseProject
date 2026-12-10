@@ -1,12 +1,10 @@
 import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
-from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val_score, cross_val_predict
+from sklearn.model_selection import train_test_split, cross_val_score
 from sklearn.linear_model import LogisticRegression
-from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
-from sklearn.metrics import accuracy_score, confusion_matrix, precision_score, recall_score, log_loss
+from sklearn.metrics import accuracy_score, confusion_matrix, precision_score, recall_score
 import seaborn as sns
 sns.set_style("whitegrid")
 
