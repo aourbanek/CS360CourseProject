@@ -1,12 +1,14 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from sklearn.model_selection import train_test_split, cross_val_score, cross_val_predict
+from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val_score, cross_val_predict
 from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_score, recall_score, log_loss
+import seaborn as sns
+sns.set_style("whitegrid")
 
 # Dataset importing and basic cleanup
 df = pd.read_csv("rotten_tomatoes_movies.csv")
@@ -32,15 +34,38 @@ df["audienceGreater"] = (df["audienceScore"] > df["tomatoMeter"]).astype(int)
 print(df.head())
 # print(df.columns.tolist())
 
+# Splitting dataset into training & test data
 X = dfEncodedGenres
 y = df.audienceGreater
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42, stratify=y)
-
 print(df.shape, X_train.shape, X_test.shape)
 
-print("Baseline fraction of critic reviews being higher:", round((y_test == 0).mean(), 3))
+# Baselines
+print("Baseline fraction of most common value (critic reviews higher):", round((y_test == 0).mean(), 3))
 print("Higher audience reviews in the test set:", y_test.sum())
 
-logreg = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_train, y_train)
+# Logistic Regression pipeline
+logreg = make_pipeline(StandardScaler(), LogisticRegression())
+
+# 5-fold cross-validation scores
+logreg_cv = cross_val_score(logreg, X_train, y_train, cv=5, scoring="accuracy")
+print("Mean of cross-validation accuracy:", round(logreg_cv.mean(), 3))
+
+# Fitting the model to training data
+logreg.fit(X_train, y_train)
+
+# Testing predictions
 y_pred = logreg.predict(X_test)
 print("test accuracy:", round(accuracy_score(y_test, y_pred), 3))
+
+# Confusion matrix (adapted from Regression Combined notes)
+tn, fp, fn, tp = confusion_matrix(y_test, y_pred).ravel()
+print("correctly audience less:", tn, " incorrectly audience greater:", fp, " incorrectly audience less:", fn, " correctly audience greater:", tp)
+print("precision:", round(precision_score(y_test, y_pred), 3), "  recall:", round(recall_score(y_test, y_pred), 3))
+cm = confusion_matrix(y_test, y_pred)
+sns.heatmap(cm, annot=True, fmt="d", cmap="Blues", cbar=False,
+            xticklabels=["audienceLess", "audienceGreater"], yticklabels=["audienceLess", "audienceGreater"])
+plt.title("logistic regression, movie audience & critic ratings by genre")
+plt.xlabel("predicted")
+plt.ylabel("actual")
+plt.show()
