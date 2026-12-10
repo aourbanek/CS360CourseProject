@@ -50,7 +50,7 @@ Then, the following process is followed three times with different sets of value
 
 1. Clone the repository to a local folder
 2. In that folder, create a Python virtual environment using your IDE or by running `python -m venv .venv` in a Terminal within that folder
-3. In the same Terminal, run `python -m pip install -r requirements.txt` to install the packages this project uses
+3. In the same Terminal, run `pip install -r requirements.txt` to install the packages this project uses
 4. Run main.py
    1. This will create outputs in the Terminal and should create a separate window for the confusion matrix, per data analysis (each matrix window will have to be closed before the code can continue)
 
