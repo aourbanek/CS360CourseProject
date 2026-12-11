@@ -6,7 +6,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_score, recall_score
 import seaborn as sns
-sns.set_style("whitegrid")
+sns.set_theme(rc={"figure.facecolor":"292d3e","xtick.color": "white","ytick.color": "white", "font.weight": "bold"})
 
 # Dataset importing and basic cleanup
 df = pd.read_csv("rotten_tomatoes_movies.csv")
@@ -94,11 +94,11 @@ for setName, setValue in Xsets.items():
     # tn, fp, fn, tp = confusion_matrix(y_test, y_pred).ravel()
     # print("Correctly audience less:", tn, " Incorrectly audience greater:", fp, " Incorrectly audience less:", fn, " Correctly audience greater:", tp)
     cm = confusion_matrix(y_test, y_pred)
-    sns.heatmap(cm, annot=True, fmt="d", cmap="Blues", cbar=False,
+    sns.heatmap(cm, annot=True, fmt="d", cmap="Oranges", cbar=False,
                 xticklabels=["audienceLess", "audienceGreater"], yticklabels=["audienceLess", "audienceGreater"])
-    plt.title(f"logistic regression using {setName}")
-    plt.xlabel("predicted")
-    plt.ylabel("actual")
+    plt.title(f"logistic regression using {setName}", color="white", fontweight="bold") 
+    plt.xlabel("predicted", color="white", fontweight="bold")
+    plt.ylabel("actual", color="white", fontweight="bold")
     plt.show()
 
     print("========================================")
